@@ -1,0 +1,93 @@
+# SPDX-License-Identifier: GPL-3.0
+# Copyright (C) 2026 RoboParty
+#
+# Windows wrapper for the roboparty motors SDK (route B: thin patch + addon).
+#
+# Setup:
+#   1. git submodule update --init --recursive
+#   2. scripts/prepare.sh        (applies patches/0001-portability.patch)
+#   3. Configure with vcpkg for fmt/spdlog/boost/eigen/libusb (pybind optional):
+#
+#      cmake -B build -S . -G Ninja ^
+#            -DMOTORS_UPSTREAM_DIR=roboparty_motors ^
+#            -DCMAKE_TOOLCHAIN_FILE=%VCPKG_ROOT%/scripts/buildsystems/vcpkg.cmake
+#      cmake --build build
+#
+# The patched upstream reads MOTORS_WIN_CAN_SOURCES / MOTORS_WIN_CANFD_SOURCES
+# instead of globbing the Linux SocketCAN sources on Windows.
+
+cmake_minimum_required(VERSION 3.16)
+project(motors_win LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+set(MOTORS_UPSTREAM_DIR "${CMAKE_CURRENT_SOURCE_DIR}/roboparty_motors"
+    CACHE PATH "Patched roboparty_motors source tree")
+
+if(NOT EXISTS "${MOTORS_UPSTREAM_DIR}/CMakeLists.txt")
+  message(FATAL_ERROR
+    "MOTORS_UPSTREAM_DIR does not contain roboparty_motors: ${MOTORS_UPSTREAM_DIR}\n"
+    "Run: git submodule update --init --recursive")
+endif()
+
+if(NOT EXISTS "${MOTORS_UPSTREAM_DIR}/src/protocol/motors_frame.h")
+  message(FATAL_ERROR
+    "roboparty_motors is not patched. Run scripts/prepare.sh first.")
+endif()
+
+set(_mwin "${CMAKE_CURRENT_SOURCE_DIR}")
+
+if(NOT DEFINED MOTORS_WIN_CAN_SOURCES)
+  set(MOTORS_WIN_CAN_SOURCES
+      "${_mwin}/src/can_factory_win.cpp"
+      "${_mwin}/src/gs_usb_can.cpp"
+      "${_mwin}/src/gs_usb_libusb.cpp")
+endif()
+
+if(NOT DEFINED MOTORS_WIN_CANFD_SOURCES)
+  set(MOTORS_WIN_CANFD_SOURCES
+      "${_mwin}/src/canfd_factory_win.cpp"
+      "${_mwin}/src/gs_usb_canfd.cpp")
+endif()
+
+add_subdirectory("${MOTORS_UPSTREAM_DIR}"
+                 "${CMAKE_CURRENT_BINARY_DIR}/upstream")
+
+# The CAN-FD backend calls open_channel()/DeviceSession defined in motors_can
+# (gs_usb_libusb.cpp).  Make that dependency explicit so static link order is
+# correct even when a program only pulls the CAN-FD symbols.
+if(WIN32)
+  target_link_libraries(motors_canfd PUBLIC motors_can)
+endif()
+
+# The libusb transport is compiled into motors_can (gs_usb_libusb.cpp); the
+# CAN-FD backend reuses its open_channel()/DeviceSession through the linker.
+find_package(PkgConfig QUIET)
+if(PkgConfig_FOUND)
+  pkg_check_modules(MOTORS_LIBUSB QUIET libusb-1.0)
+endif()
+
+if(NOT MOTORS_LIBUSB_FOUND)
+  find_package(libusb-1.0 CONFIG QUIET)
+  if(libusb-1.0_FOUND)
+    set(MOTORS_LIBUSB_FOUND TRUE)
+  endif()
+endif()
+
+if(MOTORS_LIBUSB_FOUND)
+  target_compile_definitions(motors_can PRIVATE MOTORS_WIN_HAVE_LIBUSB)
+  if(MOTORS_LIBUSB_INCLUDE_DIRS)
+    target_include_directories(motors_can PRIVATE ${MOTORS_LIBUSB_INCLUDE_DIRS})
+  endif()
+  if(MOTORS_LIBUSB_LIBRARIES)
+    target_link_libraries(motors_can PRIVATE ${MOTORS_LIBUSB_LIBRARIES})
+  endif()
+  if(TARGET libusb-1.0::libusb-1.0)
+    target_link_libraries(motors_can PRIVATE libusb-1.0::libusb-1.0)
+  endif()
+else()
+  message(WARNING
+    "motors-win: libusb-1.0 not found; gs_usb transport will fail at runtime. "
+    "Install libusb (vcpkg: libusb) or provide pkg-config.")
+endif()

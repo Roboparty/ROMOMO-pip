@@ -1,0 +1,7 @@
+build/
+*.o
+*.obj
+*.dll
+*.lib
+*.pyd
+__pycache__/

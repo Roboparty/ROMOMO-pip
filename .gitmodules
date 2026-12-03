@@ -1,0 +1,3 @@
+[submodule "roboparty_motors"]
+	path = roboparty_motors
+	url = https://github.com/Roboparty/roboparty_motors.git
