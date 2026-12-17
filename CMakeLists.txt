@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0
 # Copyright (C) 2026 RoboParty
 #
-# Windows wrapper for the roboparty motors SDK (route B: thin patch + addon).
+# ROMOMO-pip wrapper for the roboparty motors SDK (thin patch + Windows addon).
 #
 # Setup:
 #   1. git submodule update --init --recursive
-#   2. scripts/prepare.sh        (applies patches/0001-portability.patch)
+#   2. python scripts/prepare.py   (applies patches/*.patch)
 #   3. Configure with vcpkg for fmt/spdlog/boost/eigen/libusb (pybind optional):
 #
 #      cmake -B build -S . -G Ninja ^
@@ -40,19 +40,28 @@ set(_mwin "${CMAKE_CURRENT_SOURCE_DIR}")
 
 if(NOT DEFINED MOTORS_WIN_CAN_SOURCES)
   set(MOTORS_WIN_CAN_SOURCES
-      "${_mwin}/src/can_factory_win.cpp"
-      "${_mwin}/src/gs_usb_can.cpp"
-      "${_mwin}/src/gs_usb_libusb.cpp")
+      "${_mwin}/src/can/can_factory_win.cpp"
+      "${_mwin}/src/can/gs_usb_can.cpp"
+      "${_mwin}/src/gs_usb/gs_usb_libusb.cpp")
 endif()
 
 if(NOT DEFINED MOTORS_WIN_CANFD_SOURCES)
   set(MOTORS_WIN_CANFD_SOURCES
-      "${_mwin}/src/canfd_factory_win.cpp"
-      "${_mwin}/src/gs_usb_canfd.cpp")
+      "${_mwin}/src/canfd/canfd_factory_win.cpp"
+      "${_mwin}/src/canfd/gs_usb_canfd.cpp")
 endif()
 
 add_subdirectory("${MOTORS_UPSTREAM_DIR}"
                  "${CMAKE_CURRENT_BINARY_DIR}/upstream")
+
+# Include directories for the Windows gs_usb addon sources/headers.
+foreach(_target motors_can motors_canfd)
+  if(TARGET ${_target})
+    target_include_directories(${_target} PRIVATE
+      "${_mwin}/src"
+      "${_mwin}/src/gs_usb")
+  endif()
+endforeach()
 
 # The CAN-FD backend calls open_channel()/DeviceSession defined in motors_can
 # (gs_usb_libusb.cpp).  Make that dependency explicit so static link order is
