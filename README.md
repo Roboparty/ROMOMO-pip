@@ -33,6 +33,16 @@ Supported Python versions: **3.10, 3.11, 3.12**.
 | Linux | x86_64 | SocketCAN | `can0`, `can1`, ... |
 | Windows | x64 | libusb / WinUSB `gs_usb` | `can0`..`can3`, `gsusb<idx>:ch<ch>` |
 
+### Supported CAN adapters and backends
+
+| Adapter / backend | Linux | Windows |
+|---|---|---|
+| SocketCAN kernel-driver adapters (gs_usb, slcan, ZLG usbcanfd, etc.) | Supported | — |
+| gs_usb / candleLight compatible adapters (RoboParty EtherCANFD, CANable compatible) | Supported via SocketCAN | Supported via libusb / WinUSB |
+| ZLG 周立功 USBCANFD | Supported via SocketCAN kernel driver | **Coming soon** |
+| 广成 GCAN / gfcan USB-CANFD | Supported via SocketCAN kernel driver (if available) | **Coming soon** |
+| slcan (serial ASCII CAN) | Supported via SocketCAN `slcan` kernel driver | Planned |
+
 ### Linux
 
 The CAN interface must be created and brought up by the Linux kernel
@@ -41,9 +51,12 @@ depends on your USB-CAN adapter and distribution.
 
 ### Windows
 
-RoboParty EtherCANFD adapters use the libusb / WinUSB `gs_usb` backend. The
-adapter is expected to bind to WinUSB automatically through its MSOS 2.0
-descriptors; no INF file installation is required.
+Currently supports RoboParty EtherCANFD and other gs_usb / candleLight
+compatible adapters via libusb / WinUSB. The adapter is expected to bind to
+WinUSB automatically through its MSOS 2.0 descriptors; no INF file
+installation is required.
+
+ZLG 周立功 and 广成 GCAN/gfcan backends are coming soon.
 
 Interface names:
 
