@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0
-// Copyright (C) 2026 RoboParty
+// Copyright (C) 2026 wentywenty
 //
 // Thin Win32 replacements for the Linux realtime knobs used by the upstream
 // SocketCAN transport (SCHED_FIFO, CPU_SET, pthread_setname_np).

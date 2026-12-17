@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0
-// Copyright (C) 2026 RoboParty
+// Copyright (C) 2026 wentywenty
 
 #include "canfd_iso.hpp"
 #include "motors_win_backend.hpp"

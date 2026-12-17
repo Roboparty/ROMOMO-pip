@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0
-// Copyright (C) 2026 RoboParty
+// Copyright (C) 2026 wentywenty
 //
 // gs_usb wire ABI shared with hex/EtherCANFD and the Linux gs_usb driver.
 // Keep these packed structs byte-for-byte identical to the firmware in

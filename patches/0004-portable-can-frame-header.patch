@@ -31,7 +31,7 @@ index 0000000..1404773
 +++ b/src/protocol/motors_frame.h
 @@ -0,0 +1,64 @@
 +// SPDX-License-Identifier: GPL-3.0
-+// Copyright (C) 2026 RoboParty
++// Copyright (C) 2026 wentywenty
 +//
 +// Portable CAN / CAN-FD frame definitions.
 +//

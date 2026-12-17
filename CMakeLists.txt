@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0
-# Copyright (C) 2026 RoboParty
+# Copyright (C) 2026 wentywenty
 #
 # ROMOMO-pip wrapper for the roboparty motors SDK (thin patch + Windows addon).
 #

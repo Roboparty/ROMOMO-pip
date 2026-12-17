@@ -157,8 +157,7 @@ filename order by `scripts/prepare.sh`:
 
 `prepare.sh` is idempotent and tries a 3-way merge when upstream context shifts.
 After updating the `roboparty_motors` submodule, run `python scripts/prepare.py`
-(`sh scripts/prepare.sh` is a POSIX wrapper) and refresh only the patch that
-fails instead of editing the submodule.
+and refresh only the patch that fails instead of editing the submodule.
 
 ## CI/CD
 

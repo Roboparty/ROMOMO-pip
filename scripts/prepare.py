@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0
+# Copyright (C) 2026 wentywenty
 """Apply portability patches to the pinned roboparty_motors submodule.
 
-Cross-platform counterpart of scripts/prepare.sh.  Patches are applied in
-filename order and are idempotent: already-applied patches are detected with
-`git apply --reverse --check`.  If a direct apply fails because upstream context
-shifted, a 3-way merge is attempted before failing with a clear message.
+Patches are applied in filename order and are idempotent: already-applied
+patches are detected with `git apply --reverse --check`.  If a direct apply
+fails because upstream context shifted, a 3-way merge is attempted before
+failing with a clear message.
 """
 
 from __future__ import annotations
