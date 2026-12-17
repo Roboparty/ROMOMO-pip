@@ -1,3 +1,16 @@
+From ae69e6a447e1c41e8429e4fb17889d54ca287037 Mon Sep 17 00:00:00 2001
+From: wentywenty <2321901849@qq.com>
+Date: Thu, 17 Dec 2026 17:52:21 +0800
+Subject: [PATCH 1/6] cmake: support MSVC, optional ccache, portable builds
+
+Add MSVC compiler flags and make ccache optional. Disable -march=native
+by default behind MOTORS_PORTABLE_BUILD so release wheels are portable.
+
+Signed-off-by: wentywenty <2321901849@qq.com>
+---
+ CMakeLists.txt | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index 950f630..25efca7 100644
 --- a/CMakeLists.txt
@@ -26,3 +39,6 @@ index 950f630..25efca7 100644
  
  set(THREADS_PREFER_PTHREAD_FLAG ON)
  set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+-- 
+2.34.1
+

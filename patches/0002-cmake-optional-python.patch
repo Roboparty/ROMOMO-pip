@@ -1,5 +1,18 @@
+From 6f79b2eb680717b1bfdbfb638ef86be4b1b295d9 Mon Sep 17 00:00:00 2001
+From: wentywenty <2321901849@qq.com>
+Date: Thu, 17 Dec 2026 17:52:21 +0800
+Subject: [PATCH 2/6] cmake: make Python bindings optional and guard pthread
+
+Add MOTORS_BUILD_PYTHON to guard Python/pybind11 lookup and targets, and
+only link pthread on non-Windows platforms.
+
+Signed-off-by: wentywenty <2321901849@qq.com>
+---
+ CMakeLists.txt | 52 +++++++++++++++++++++++++++++---------------------
+ 1 file changed, 30 insertions(+), 22 deletions(-)
+
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 25efca7..e25c3fe 100644
+index 25efca7..f38c702 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -31,11 +31,17 @@ find_package(Boost COMPONENTS system)
@@ -75,3 +88,6 @@ index 25efca7..e25c3fe 100644
  
  if(ament_cmake_FOUND)
      ament_export_libraries(motors dm_motors evo_motors lro_motors rp_motors xyn_motors motors_can motors_canfd)
+-- 
+2.34.1
+

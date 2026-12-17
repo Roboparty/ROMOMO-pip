@@ -142,7 +142,9 @@ this repository (`ROMOMO-pip`), not in the submodule.
 ### Patches
 
 Compatibility patches are split by concern under `patches/` and applied in
-filename order by `scripts/prepare.py`:
+filename order by `scripts/prepare.py`. Each patch is a standard
+`git format-patch` file with a descriptive subject/body and a
+`Signed-off-by: wentywenty <2321901849@qq.com>` trailer:
 
 - `0001-cmake-msvc-ccache-portable.patch`: MSVC flags, optional ccache, disable
   `-march=native` for portable wheels.

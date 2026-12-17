@@ -1,15 +1,17 @@
-diff --git a/CMakeLists.txt b/CMakeLists.txt
---- a/CMakeLists.txt
-+++ b/CMakeLists.txt
-@@ -110,6 +110,7 @@
-   )
- 
-   target_link_libraries(motors_py PUBLIC motors)
-+  set_target_properties(motors_py PROPERTIES OUTPUT_NAME romomo)
- 
-   set(PYTHON_INSTALL_DIR "lib/python${Python3_VERSION_MAJOR}.${Python3_VERSION_MINOR}/site-packages")
- 
+From 68331deb8e6000ca89322753d72b9d36d2f20497 Mon Sep 17 00:00:00 2001
+From: wentywenty <2321901849@qq.com>
+Date: Thu, 17 Dec 2026 17:52:21 +0800
+Subject: [PATCH 6/6] python: expose module as romomo
+
+Rename the pybind11 module to romomo so users can import romomo directly.
+
+Signed-off-by: wentywenty <2321901849@qq.com>
+---
+ src/pybind_module.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
 diff --git a/src/pybind_module.cpp b/src/pybind_module.cpp
+index cc19213..10646f4 100644
 --- a/src/pybind_module.cpp
 +++ b/src/pybind_module.cpp
 @@ -12,7 +12,7 @@
@@ -21,3 +23,6 @@ diff --git a/src/pybind_module.cpp b/src/pybind_module.cpp
      m.doc() = "Motor Driver Python SDK"; 
  
      py::enum_<MotorDriver::MotorControlMode_e>(m, "MotorControlMode")
+-- 
+2.34.1
+

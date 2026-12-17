@@ -1,3 +1,19 @@
+From ec971b845c0d903126842e018c4ab6ef1c251b24 Mon Sep 17 00:00:00 2001
+From: wentywenty <2321901849@qq.com>
+Date: Thu, 17 Dec 2026 17:52:21 +0800
+Subject: [PATCH 4/6] can: add portable CAN/CAN-FD frame definitions
+
+Introduce motors_frame.h with Linux UAPI-compatible CAN/CAN-FD frame
+layouts for non-Linux builds and include it from the ISO headers.
+
+Signed-off-by: wentywenty <2321901849@qq.com>
+---
+ src/protocol/can_iso.hpp    |  2 +-
+ src/protocol/canfd_iso.hpp  |  2 +-
+ src/protocol/motors_frame.h | 64 +++++++++++++++++++++++++++++++++++++
+ 3 files changed, 66 insertions(+), 2 deletions(-)
+ create mode 100644 src/protocol/motors_frame.h
+
 diff --git a/src/protocol/can_iso.hpp b/src/protocol/can_iso.hpp
 index e27ae0d..0a85b1d 100644
 --- a/src/protocol/can_iso.hpp
@@ -26,7 +42,7 @@ index bb3142d..33ff9ac 100644
  #include <string>
 diff --git a/src/protocol/motors_frame.h b/src/protocol/motors_frame.h
 new file mode 100644
-index 0000000..1404773
+index 0000000..c41d03e
 --- /dev/null
 +++ b/src/protocol/motors_frame.h
 @@ -0,0 +1,64 @@
@@ -94,3 +110,6 @@ index 0000000..1404773
 +};
 +
 +#endif /* __linux__ */
+-- 
+2.34.1
+

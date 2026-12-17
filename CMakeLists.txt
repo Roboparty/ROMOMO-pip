@@ -54,6 +54,11 @@ endif()
 add_subdirectory("${MOTORS_UPSTREAM_DIR}"
                  "${CMAKE_CURRENT_BINARY_DIR}/upstream")
 
+# Importable Python module name is `romomo` (the upstream target is motors_py).
+if(TARGET motors_py)
+  set_target_properties(motors_py PROPERTIES OUTPUT_NAME romomo)
+endif()
+
 # Include directories for the Windows gs_usb addon sources/headers.
 foreach(_target motors_can motors_canfd)
   if(TARGET ${_target})

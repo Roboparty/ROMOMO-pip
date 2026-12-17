@@ -1,5 +1,19 @@
+From 49ea3b62df256a826ae43c47e5ffdb889a7a06ba Mon Sep 17 00:00:00 2001
+From: wentywenty <2321901849@qq.com>
+Date: Thu, 17 Dec 2026 17:52:21 +0800
+Subject: [PATCH 3/6] cmake: allow Windows CAN backend source override
+
+On Windows, use MOTORS_WIN_CAN_SOURCES / MOTORS_WIN_CANFD_SOURCES for
+motors_can / motors_canfd instead of globbing Linux SocketCAN sources.
+
+Signed-off-by: wentywenty <2321901849@qq.com>
+---
+ src/protocol/can/CMakeLists.txt   | 10 +++++++++-
+ src/protocol/canfd/CMakeLists.txt | 10 +++++++++-
+ 2 files changed, 18 insertions(+), 2 deletions(-)
+
 diff --git a/src/protocol/can/CMakeLists.txt b/src/protocol/can/CMakeLists.txt
-index 3c3d952..bdc7bc7 100644
+index 3c3d952..92ab046 100644
 --- a/src/protocol/can/CMakeLists.txt
 +++ b/src/protocol/can/CMakeLists.txt
 @@ -1,7 +1,15 @@
@@ -20,7 +34,7 @@ index 3c3d952..bdc7bc7 100644
  target_include_directories(motors_can
    PUBLIC
 diff --git a/src/protocol/canfd/CMakeLists.txt b/src/protocol/canfd/CMakeLists.txt
-index 762418d..28aec9e 100644
+index 762418d..5888095 100644
 --- a/src/protocol/canfd/CMakeLists.txt
 +++ b/src/protocol/canfd/CMakeLists.txt
 @@ -1,6 +1,14 @@
@@ -39,3 +53,6 @@ index 762418d..28aec9e 100644
  add_library(motors_canfd STATIC ${CANFD_SRCS})
  target_include_directories(motors_canfd
    PUBLIC
+-- 
+2.34.1
+
