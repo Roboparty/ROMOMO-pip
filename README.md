@@ -52,14 +52,11 @@ import motors_py
 
 ### Windows driver
 
-The WinUSB INF for RoboParty EtherCANFD adapters is shipped at
-`winusb/ethercanfd_winusb.inf`. If Windows does not bind the adapter
-automatically (for example, when the firmware does not provide MSOS 2.0
-descriptors), install the INF from an elevated prompt:
-
-```powershell
-pnputil /add-driver winusb\ethercanfd_winusb.inf /install
-```
+RoboParty EtherCANFD adapters are expected to bind to WinUSB automatically
+through their MSOS 2.0 descriptors, so no INF file installation is required.
+If an adapter is not bound to WinUSB on a particular machine, verify the
+firmware version / USB descriptors and use the standard WinUSB setup for that
+adapter.
 
 The INF uses `VID_1209&PID_2323`. A production deployment may require a signed
 catalog.
