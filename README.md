@@ -11,6 +11,7 @@ Python SDK for RoboParty ROMOMO joint modules. · [简体中文](README.zh-CN.md
 - **Product / documentation:** https://roboparty.com/products/ROMOMO
 - **ROMOMO main repository:** https://github.com/Roboparty/ROMOMO
 - **SDK repository / issues:** https://github.com/Roboparty/ROMOMO-pip
+- **Adapter firmware / protocol code (RoboParty EtherCANFD):** https://github.com/Roboparty/EtherCANFD
 
 ## Installation
 
@@ -38,7 +39,7 @@ Supported Python versions: **3.10, 3.11, 3.12**.
 | Adapter / backend | Linux | Windows |
 |---|---|---|
 | SocketCAN kernel-driver adapters (gs_usb, slcan, ZLG usbcanfd, etc.) | Supported | — |
-| gs_usb / candleLight compatible adapters (RoboParty EtherCANFD, CANable compatible) | Supported via SocketCAN | Supported via libusb / WinUSB |
+| gs_usb / candleLight compatible adapters ([RoboParty EtherCANFD](https://github.com/Roboparty/EtherCANFD), CANable compatible) | Supported via SocketCAN | Supported via libusb / WinUSB |
 | ZLG 周立功 USBCANFD | Supported via SocketCAN kernel driver | **Coming soon** |
 | 广成 GCAN / gfcan USB-CANFD | Supported via SocketCAN kernel driver (if available) | **Coming soon** |
 | slcan (serial ASCII CAN) | Supported via SocketCAN `slcan` kernel driver | Supported (classic CAN) |
@@ -55,6 +56,9 @@ Currently supports RoboParty EtherCANFD and other gs_usb / candleLight
 compatible adapters via libusb / WinUSB. The adapter is expected to bind to
 WinUSB automatically through its MSOS 2.0 descriptors; no INF file
 installation is required.
+
+RoboParty EtherCANFD adapter firmware / protocol code:
+https://github.com/Roboparty/EtherCANFD
 
 ZLG 周立功 and 广成 GCAN/gfcan backends are coming soon.
 

@@ -11,6 +11,7 @@ RoboParty ROMOMO 关节模组 Python SDK。 · [English](README.md)
 - **产品 / 文档：**https://roboparty.com/products/ROMOMO
 - **ROMOMO 主仓库：**https://github.com/Roboparty/ROMOMO
 - **SDK 仓库 / 问题反馈：**https://github.com/Roboparty/ROMOMO-pip
+- **适配器固件 / 协议代码（RoboParty EtherCANFD）：**https://github.com/Roboparty/EtherCANFD
 
 ## 安装
 
@@ -38,7 +39,7 @@ import romomo
 | 适配器 / 后端 | Linux | Windows |
 |---|---|---|
 | SocketCAN 内核驱动适配器（gs_usb、slcan、ZLG usbcanfd 等） | 支持 | — |
-| gs_usb / candleLight 兼容适配器（RoboParty EtherCANFD、CANable 等） | 通过 SocketCAN 支持 | 通过 libusb / WinUSB 支持 |
+| gs_usb / candleLight 兼容适配器（[RoboParty EtherCANFD](https://github.com/Roboparty/EtherCANFD)、CANable 等） | 通过 SocketCAN 支持 | 通过 libusb / WinUSB 支持 |
 | ZLG 周立功 USBCANFD | 通过 SocketCAN 内核驱动支持 | **Coming soon** |
 | 广成 GCAN / gfcan USB-CANFD | 通过 SocketCAN 内核驱动支持（若内核驱动可用） | **Coming soon** |
 | slcan（串口 ASCII CAN） | 通过 SocketCAN `slcan` 内核驱动支持 | 支持（经典 CAN） |
@@ -50,6 +51,8 @@ import romomo
 ### Windows
 
 目前支持 RoboParty EtherCANFD 以及其他 gs_usb / candleLight 兼容适配器，通过 libusb / WinUSB 访问。适配器通常通过固件中的 MSOS 2.0 描述符自动绑定 WinUSB，无需安装 INF 文件。
+
+RoboParty EtherCANFD 适配器固件/协议代码：https://github.com/Roboparty/EtherCANFD
 
 ZLG 周立功与广成 GCAN / gfcan 后端 **Coming soon**。
 
