@@ -27,11 +27,12 @@ std::shared_ptr<MotorsCAN> MotorsCAN::get(const std::string& interface,
   ensure_logger();
 
   if (backend != "socketcan" && backend != "gsusb" &&
-      backend != "winusb" && backend != "slcan")
+      backend != "winusb" && backend != "slcan" && backend != "zlg")
     {
       throw std::runtime_error("Unknown CAN backend on Windows: " + backend);
     }
 
+  const bool use_zlg = backend == "zlg" || interface.rfind("zlg:", 0) == 0;
   const bool use_slcan =
       backend == "slcan" || interface.rfind("slcan:", 0) == 0;
   const std::string cache_key = interface + "|" + backend;
@@ -43,8 +44,19 @@ std::shared_ptr<MotorsCAN> MotorsCAN::get(const std::string& interface,
       return it->second;
     }
 
-  auto instance = use_slcan ? motors_win::create_slcan_can(interface)
-                            : motors_win::create_gsusb_can(interface);
+  std::shared_ptr<MotorsCAN> instance;
+  if (use_zlg)
+    {
+      instance = motors_win::create_zlg_can(interface);
+    }
+  else if (use_slcan)
+    {
+      instance = motors_win::create_slcan_can(interface);
+    }
+  else
+    {
+      instance = motors_win::create_gsusb_can(interface);
+    }
   g_instances.emplace(cache_key, instance);
   return instance;
 }

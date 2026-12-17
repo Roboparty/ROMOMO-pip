@@ -38,19 +38,58 @@ endif()
 
 set(_mwin "${CMAKE_CURRENT_SOURCE_DIR}")
 
+# ZLG USBCANFD SDK is NOT redistributed in this repository.  On Windows the
+# vendor zip (zlgcan.h + zlgcan.dll + kerneldlls) is downloaded at configure
+# time; only headers are used for compilation, the DLL is loaded at runtime by
+# the user's installation.
+if(WIN32)
+  set(MOTORS_ZLG_SDK_URL
+      "https://www.zlg.cn/data/upload/software/Can/CAN_lib.zip"
+      CACHE STRING "ZLG USBCANFD SDK zip URL")
+  if(NOT DEFINED MOTORS_ZLG_SDK_DIR OR "${MOTORS_ZLG_SDK_DIR}" STREQUAL "")
+    set(_zlg_root "${CMAKE_CURRENT_BINARY_DIR}/zlg_sdk")
+    set(MOTORS_ZLG_SDK_DIR "${_zlg_root}/zlgcan_x64")
+    if(NOT EXISTS "${MOTORS_ZLG_SDK_DIR}/zlgcan.h")
+      message(STATUS "Downloading ZLG USBCANFD SDK headers...")
+      file(MAKE_DIRECTORY "${_zlg_root}")
+      set(_zlg_zip "${_zlg_root}/CAN_lib.zip")
+      file(DOWNLOAD "${MOTORS_ZLG_SDK_URL}" "${_zlg_zip}"
+           SHOW_PROGRESS STATUS _zlg_download_status)
+      list(GET _zlg_download_status 0 _zlg_download_code)
+      list(GET _zlg_download_status 1 _zlg_download_error)
+      if(NOT _zlg_download_code EQUAL 0)
+        message(FATAL_ERROR "Failed to download ZLG SDK: ${_zlg_download_error}")
+      endif()
+      execute_process(COMMAND "${CMAKE_COMMAND}" -E tar xzf "${_zlg_zip}"
+                      WORKING_DIRECTORY "${_zlg_root}"
+                      RESULT_VARIABLE _zlg_extract_result)
+      if(NOT _zlg_extract_result EQUAL 0)
+        message(FATAL_ERROR "Failed to extract ZLG SDK zip")
+      endif()
+    endif()
+  endif()
+  if(NOT EXISTS "${MOTORS_ZLG_SDK_DIR}/zlgcan.h")
+    message(FATAL_ERROR
+      "MOTORS_ZLG_SDK_DIR does not contain zlgcan.h: ${MOTORS_ZLG_SDK_DIR}")
+  endif()
+endif()
+
 if(NOT DEFINED MOTORS_WIN_CAN_SOURCES)
   set(MOTORS_WIN_CAN_SOURCES
       "${_mwin}/src/can/can_factory_win.cpp"
       "${_mwin}/src/can/gs_usb_can.cpp"
       "${_mwin}/src/gs_usb/gs_usb_libusb.cpp"
       "${_mwin}/src/slcan/slcan_can.cpp"
-      "${_mwin}/src/slcan/serial_port.cpp")
+      "${_mwin}/src/slcan/serial_port.cpp"
+      "${_mwin}/src/zlg/zlg_library.cpp"
+      "${_mwin}/src/zlg/zlg_can.cpp")
 endif()
 
 if(NOT DEFINED MOTORS_WIN_CANFD_SOURCES)
   set(MOTORS_WIN_CANFD_SOURCES
       "${_mwin}/src/canfd/canfd_factory_win.cpp"
-      "${_mwin}/src/canfd/gs_usb_canfd.cpp")
+      "${_mwin}/src/canfd/gs_usb_canfd.cpp"
+      "${_mwin}/src/zlg/zlg_canfd.cpp")
 endif()
 
 add_subdirectory("${MOTORS_UPSTREAM_DIR}"
@@ -67,9 +106,18 @@ foreach(_target motors_can motors_canfd)
     target_include_directories(${_target} PRIVATE
       "${_mwin}/src"
       "${_mwin}/src/gs_usb"
-      "${_mwin}/src/slcan")
+      "${_mwin}/src/slcan"
+      "${_mwin}/src/zlg")
   endif()
 endforeach()
+if(WIN32 AND TARGET motors_can AND DEFINED MOTORS_ZLG_SDK_DIR)
+  target_include_directories(motors_can PRIVATE "${MOTORS_ZLG_SDK_DIR}")
+  if(MSVC)
+    # zlgcan.h from the vendor zip is GBK-encoded; decode it as CP936.
+    set_source_files_properties("${_mwin}/src/zlg/zlg_library.cpp"
+      PROPERTIES COMPILE_OPTIONS "/source-charset:.936")
+  endif()
+endif()
 
 # The CAN-FD backend calls open_channel()/DeviceSession defined in motors_can
 # (gs_usb_libusb.cpp).  Make that dependency explicit so static link order is

@@ -41,7 +41,7 @@ Supported Python versions: **3.10, 3.11, 3.12**.
 |---|---|---|
 | SocketCAN kernel-driver adapters | Supported | — |
 | gs_usb / candleLight compatible adapters ([RoboParty EtherCANFD](https://github.com/Roboparty/EtherCANFD), CANable compatible) | Supported via SocketCAN | Supported via libusb / WinUSB |
-| ZLG 周立功 USBCANFD ([Linux DKMS driver](https://github.com/wentywenty/zlg-deb)) | Supported via SocketCAN kernel driver | **Coming soon** |
+| ZLG 周立功 USBCANFD ([Linux DKMS driver](https://github.com/wentywenty/zlg-deb)) | Supported via SocketCAN kernel driver | Supported (requires ZLG SDK, `zlgcan.dll` not bundled) |
 | 广成 GCAN / gfcan USB-CANFD | Supported via SocketCAN kernel driver (if available) | **Coming soon** |
 
 ### Linux
@@ -60,7 +60,19 @@ installation is required.
 RoboParty EtherCANFD adapter firmware / protocol code:
 https://github.com/Roboparty/EtherCANFD
 
-ZLG 周立功 and 广成 GCAN/gfcan backends are coming soon.
+ZLG 周立功 USBCANFD is supported through the vendor `zlgcan.dll` SDK:
+install the ZLG driver and put `zlgcan.dll` + `kerneldlls/` in `PATH` (or next
+to the executable, or set `MOTORS_ZLG_DLL`). The DLL is not redistributed here.
+
+- Interface names: `zlg:<dev>:<ch>` (default USBCANFD-200U), or
+  `zlg:<type>:<dev>:<ch>` where type is `100u` / `200u` / `400u` / `800u` /
+  `800h` / `mini`.
+- Optional bitrate suffix: `zlg:200u:0:0@1000000/5000000`.
+- Environment variables: `MOTORS_ZLG_BITRATE` (default `1000000`),
+  `MOTORS_ZLG_DBITRATE` (default `5000000`), `MOTORS_ZLG_TERMINATION`
+  (default `1`).
+
+广成 GCAN/gfcan backend is coming soon.
 
 Interface names:
 

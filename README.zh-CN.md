@@ -41,7 +41,7 @@ import romomo
 |---|---|---|
 | SocketCAN 内核驱动适配器 | 支持 | — |
 | gs_usb / candleLight 兼容适配器（[RoboParty EtherCANFD](https://github.com/Roboparty/EtherCANFD)、CANable 等） | 通过 SocketCAN 支持 | 通过 libusb / WinUSB 支持 |
-| ZLG 周立功 USBCANFD（[Linux DKMS 驱动](https://github.com/wentywenty/zlg-deb)） | 通过 SocketCAN 内核驱动支持 | **Coming soon** |
+| ZLG 周立功 USBCANFD（[Linux DKMS 驱动](https://github.com/wentywenty/zlg-deb)） | 通过 SocketCAN 内核驱动支持 | 支持（需安装 ZLG SDK，不内置 `zlgcan.dll`） |
 | 广成 GCAN / gfcan USB-CANFD | 通过 SocketCAN 内核驱动支持（若内核驱动可用） | **Coming soon** |
 
 ### Linux
@@ -54,7 +54,18 @@ import romomo
 
 RoboParty EtherCANFD 适配器固件/协议代码：https://github.com/Roboparty/EtherCANFD
 
-ZLG 周立功与广成 GCAN / gfcan 后端 **Coming soon**。
+ZLG 周立功 USBCANFD 通过厂商 `zlgcan.dll` SDK 支持：安装 ZLG 驱动并将
+`zlgcan.dll` 与 `kerneldlls/` 加入 `PATH`（或放到可执行程序目录，或设置环境变量
+`MOTORS_ZLG_DLL`）。本仓库不二次分发该 DLL。
+
+- 接口名：`zlg:<设备号>:<通道>`（默认 USBCANFD-200U），或
+  `zlg:<型号>:<设备号>:<通道>`，型号支持 `100u` / `200u` / `400u` / `800u` /
+  `800h` / `mini`；
+- 可选波特率后缀：`zlg:200u:0:0@1000000/5000000`；
+- 环境变量：`MOTORS_ZLG_BITRATE`（默认 `1000000`）、`MOTORS_ZLG_DBITRATE`（默认
+  `5000000`）、`MOTORS_ZLG_TERMINATION`（默认 `1`）。
+
+广成 GCAN / gfcan 后端 **Coming soon**。
 
 接口命名：
 
