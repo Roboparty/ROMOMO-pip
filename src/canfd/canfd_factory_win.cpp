@@ -25,19 +25,26 @@ std::shared_ptr<MotorsCANFD> MotorsCANFD::get(const std::string& interface,
 {
   ensure_logger();
 
+  if (backend == "slcan" || interface.rfind("slcan:", 0) == 0)
+    {
+      throw std::runtime_error(
+          "motors-win slcan: classic CAN only; CAN-FD is not supported");
+    }
+
   if (backend != "socketcan" && backend != "gsusb" && backend != "winusb")
     {
       throw std::runtime_error("Unknown CANFD backend on Windows: " + backend);
     }
 
+  const std::string cache_key = interface + "|" + backend;
   std::lock_guard<std::mutex> lock(g_instances_mutex);
-  auto it = g_instances.find(interface);
+  auto it = g_instances.find(cache_key);
   if (it != g_instances.end())
     {
       return it->second;
     }
 
   auto instance = motors_win::create_canfd(interface);
-  g_instances.emplace(interface, instance);
+  g_instances.emplace(cache_key, instance);
   return instance;
 }

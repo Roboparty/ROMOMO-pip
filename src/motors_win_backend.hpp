@@ -24,4 +24,7 @@ namespace motors_win
 std::shared_ptr<MotorsCAN> create_can(const std::string& interface);
 
 std::shared_ptr<MotorsCANFD> create_canfd(const std::string& interface);
+
+/// Create a slcan (serial ASCII CAN) classic-CAN backend.
+std::shared_ptr<MotorsCAN> create_slcan(const std::string& interface);
 }  // namespace motors_win

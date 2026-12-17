@@ -42,7 +42,9 @@ if(NOT DEFINED MOTORS_WIN_CAN_SOURCES)
   set(MOTORS_WIN_CAN_SOURCES
       "${_mwin}/src/can/can_factory_win.cpp"
       "${_mwin}/src/can/gs_usb_can.cpp"
-      "${_mwin}/src/gs_usb/gs_usb_libusb.cpp")
+      "${_mwin}/src/gs_usb/gs_usb_libusb.cpp"
+      "${_mwin}/src/slcan/slcan_can.cpp"
+      "${_mwin}/src/slcan/serial_port.cpp")
 endif()
 
 if(NOT DEFINED MOTORS_WIN_CANFD_SOURCES)
@@ -64,7 +66,8 @@ foreach(_target motors_can motors_canfd)
   if(TARGET ${_target})
     target_include_directories(${_target} PRIVATE
       "${_mwin}/src"
-      "${_mwin}/src/gs_usb")
+      "${_mwin}/src/gs_usb"
+      "${_mwin}/src/slcan")
   endif()
 endforeach()
 

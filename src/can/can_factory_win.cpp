@@ -17,27 +17,34 @@ std::unordered_map<std::string, std::shared_ptr<MotorsCAN>> g_instances;
 }  // namespace
 
 // Windows implementation of the upstream factory.  There is no SocketCAN on
-// Windows, so every CAN request is routed to the gs_usb transport regardless
-// of the backend string the drivers pass.  Instances are cached per interface
-// so motors sharing a bus share one RX subscription, like SocketCAN does.
+// Windows; requests are routed to gs_usb by default, or to the serial slcan
+// backend when the interface starts with "slcan:" or backend == "slcan".
+// Instances are cached per interface/backend so motors sharing a bus share one
+// RX subscription, like SocketCAN does.
 std::shared_ptr<MotorsCAN> MotorsCAN::get(const std::string& interface,
                                           const std::string& backend)
 {
   ensure_logger();
 
-  if (backend != "socketcan" && backend != "gsusb" && backend != "winusb")
+  if (backend != "socketcan" && backend != "gsusb" &&
+      backend != "winusb" && backend != "slcan")
     {
       throw std::runtime_error("Unknown CAN backend on Windows: " + backend);
     }
 
+  const bool use_slcan =
+      backend == "slcan" || interface.rfind("slcan:", 0) == 0;
+  const std::string cache_key = interface + "|" + backend;
+
   std::lock_guard<std::mutex> lock(g_instances_mutex);
-  auto it = g_instances.find(interface);
+  auto it = g_instances.find(cache_key);
   if (it != g_instances.end())
     {
       return it->second;
     }
 
-  auto instance = motors_win::create_can(interface);
-  g_instances.emplace(interface, instance);
+  auto instance = use_slcan ? motors_win::create_slcan(interface)
+                            : motors_win::create_can(interface);
+  g_instances.emplace(cache_key, instance);
   return instance;
 }
