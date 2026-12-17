@@ -91,3 +91,9 @@ else()
     "motors-win: libusb-1.0 not found; gs_usb transport will fail at runtime. "
     "Install libusb (vcpkg: libusb) or provide pkg-config.")
 endif()
+
+# Wheel packaging: place the pybind extension at the wheel root so
+# scikit-build-core produces an importable top-level `motors_py` module.
+if(MOTORS_BUILD_PYTHON AND TARGET motors_py)
+  install(FILES "$<TARGET_FILE:motors_py>" DESTINATION .)
+endif()

@@ -1,0 +1,118 @@
+name: CI and Publish
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build wheel (${{ matrix.os }} / Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest]
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install build dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build \
+            libspdlog-dev libfmt-dev libeigen3-dev libboost-system-dev \
+            libusb-1.0-0-dev
+          python -m pip install --upgrade pip build auditwheel patchelf
+
+      - name: Install build dependencies (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vcpkg = $env:VCPKG_ROOT
+          if (-not $vcpkg) { $vcpkg = 'C:\vcpkg' }
+          & "$vcpkg\vcpkg.exe" install fmt spdlog eigen3 boost-system libusb --triplet x64-windows-static-md
+          "CMAKE_ARGS=-DCMAKE_TOOLCHAIN_FILE=$vcpkg\scripts\buildsystems\vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows-static-md" | Out-File -FilePath $env:GITHUB_ENV -Append
+          python -m pip install --upgrade pip build
+
+      - name: Prepare submodule patches
+        shell: bash
+        run: sh scripts/prepare.sh
+
+      - name: Build wheel
+        shell: bash
+        run: python -m build --wheel
+
+      - name: Repair manylinux wheel (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          mkdir -p wheelhouse
+          auditwheel repair dist/*.whl -w wheelhouse
+
+      - name: Collect wheel (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path wheelhouse | Out-Null
+          Copy-Item dist\*.whl wheelhouse\
+
+      - name: Smoke test wheel (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          python -m venv .venv-test
+          .venv-test/bin/python -m pip install --upgrade pip
+          .venv-test/bin/python -m pip install wheelhouse/*.whl
+          .venv-test/bin/python -c "import motors_py; print('motors_py import OK')"
+
+      - name: Smoke test wheel (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python -m venv .venv-test
+          .\.venv-test\Scripts\python.exe -m pip install --upgrade pip
+          .\.venv-test\Scripts\python.exe -m pip install (Get-ChildItem wheelhouse\*.whl | ForEach-Object { $_.FullName })
+          .\.venv-test\Scripts\python.exe -c "import motors_py; print('motors_py import OK')"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: wheelhouse/*.whl
+          if-no-files-found: error
+
+  publish:
+    name: Publish to PyPI
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/romomo-pip
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: List distributions
+        run: ls -l dist
+      - name: Publish to PyPI (Trusted Publishing)
+        uses: pypa/gh-action-pypi-publish@release/v1

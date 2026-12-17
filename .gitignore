@@ -5,3 +5,7 @@ build/
 *.lib
 *.pyd
 __pycache__/
+dist/
+wheelhouse/
+.venv-test/
+.venv/
