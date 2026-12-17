@@ -38,6 +38,11 @@ endif()
 
 set(_mwin "${CMAKE_CURRENT_SOURCE_DIR}")
 
+# MSVC does not define M_PI from <cmath> unless _USE_MATH_DEFINES is set.
+if(MSVC)
+  add_compile_definitions(_USE_MATH_DEFINES)
+endif()
+
 # ZLG USBCANFD SDK is NOT redistributed in this repository.  On Windows the
 # vendor zip (zlgcan.h + zlgcan.dll + kerneldlls) is downloaded at configure
 # time; only headers are used for compilation, the DLL is loaded at runtime by
