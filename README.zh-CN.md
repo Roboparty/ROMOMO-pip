@@ -38,11 +38,10 @@ import romomo
 
 | 适配器 / 后端 | Linux | Windows |
 |---|---|---|
-| SocketCAN 内核驱动适配器（gs_usb、slcan、ZLG usbcanfd 等） | 支持 | — |
+| SocketCAN 内核驱动适配器 | 支持 | — |
 | gs_usb / candleLight 兼容适配器（[RoboParty EtherCANFD](https://github.com/Roboparty/EtherCANFD)、CANable 等） | 通过 SocketCAN 支持 | 通过 libusb / WinUSB 支持 |
 | ZLG 周立功 USBCANFD | 通过 SocketCAN 内核驱动支持 | **Coming soon** |
 | 广成 GCAN / gfcan USB-CANFD | 通过 SocketCAN 内核驱动支持（若内核驱动可用） | **Coming soon** |
-| slcan（串口 ASCII CAN） | 通过 SocketCAN `slcan` 内核驱动支持 | 支持（经典 CAN） |
 
 ### Linux
 
@@ -61,18 +60,12 @@ ZLG 周立功与广成 GCAN / gfcan 后端 **Coming soon**。
 - `can0`..`can3`：gs_usb 第 0 个设备的通道 0..3；
 - `gsusb<idx>`：gs_usb 第 `<idx>` 个设备，通道 0；
 - `gsusb<idx>:ch<ch>`：显式指定 gs_usb 设备与通道；
-- `slcan:COM3`：COM3 上的 slcan 串口适配器（经典 CAN）；
-- `slcan:COM3@1000000`：slcan 适配器并显式指定 CAN 波特率。
 
 可选环境变量：
 
 - `MOTORS_GSUSB_BITRATE`：仲裁段波特率，默认 `1000000`；
 - `MOTORS_GSUSB_DBITRATE`：CAN-FD 数据段波特率，默认 `5000000`；
 - `MOTORS_GSUSB_ONE_SHOT`：设为 `1` 开启单次发送模式；
-- `MOTORS_SLCAN_BITRATE`：slcan CAN 波特率，默认 `1000000`；
-- `MOTORS_SLCAN_BAUD`：slcan 串口波特率，默认 `115200`。
-
-标准 slcan 仅支持**经典 CAN**，slcan 后端不支持 CAN-FD；CAN-FD 电机请使用 gs_usb / EtherCANFD。
 
 ## 快速开始
 

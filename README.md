@@ -38,11 +38,10 @@ Supported Python versions: **3.10, 3.11, 3.12**.
 
 | Adapter / backend | Linux | Windows |
 |---|---|---|
-| SocketCAN kernel-driver adapters (gs_usb, slcan, ZLG usbcanfd, etc.) | Supported | — |
+| SocketCAN kernel-driver adapters | Supported | — |
 | gs_usb / candleLight compatible adapters ([RoboParty EtherCANFD](https://github.com/Roboparty/EtherCANFD), CANable compatible) | Supported via SocketCAN | Supported via libusb / WinUSB |
 | ZLG 周立功 USBCANFD | Supported via SocketCAN kernel driver | **Coming soon** |
 | 广成 GCAN / gfcan USB-CANFD | Supported via SocketCAN kernel driver (if available) | **Coming soon** |
-| slcan (serial ASCII CAN) | Supported via SocketCAN `slcan` kernel driver | Supported (classic CAN) |
 
 ### Linux
 
@@ -67,19 +66,12 @@ Interface names:
 - `can0`..`can3`: gs_usb device 0, channel 0..3.
 - `gsusb<idx>`: gs_usb device `<idx>`, channel 0.
 - `gsusb<idx>:ch<ch>`: explicit gs_usb device/channel pair.
-- `slcan:COM3`: slcan serial adapter on COM3 (classic CAN).
-- `slcan:COM3@1000000`: slcan adapter with explicit CAN bitrate.
 
 Optional environment variables:
 
 - `MOTORS_GSUSB_BITRATE`: nominal/arbitration bitrate (default `1000000`).
 - `MOTORS_GSUSB_DBITRATE`: CAN-FD data-phase bitrate (default `5000000`).
 - `MOTORS_GSUSB_ONE_SHOT`: set to `1` for one-shot transmission mode.
-- `MOTORS_SLCAN_BITRATE`: slcan CAN bitrate (default `1000000`).
-- `MOTORS_SLCAN_BAUD`: slcan serial port baud rate (default `115200`).
-
-Standard slcan supports **classic CAN only**; CAN-FD is not supported by the
-slcan backend. Use gs_usb / EtherCANFD for CAN-FD motors.
 
 ## Quick start
 
