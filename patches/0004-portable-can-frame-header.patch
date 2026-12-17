@@ -1,7 +1,7 @@
-From ec971b845c0d903126842e018c4ab6ef1c251b24 Mon Sep 17 00:00:00 2001
+From c0aa948e0295318ee8a2ddd2b3970287e5357990 Mon Sep 17 00:00:00 2001
 From: wentywenty <2321901849@qq.com>
-Date: Thu, 17 Dec 2026 17:52:21 +0800
-Subject: [PATCH 4/6] can: add portable CAN/CAN-FD frame definitions
+Date: Thu, 17 Dec 2026 18:21:06 +0800
+Subject: [PATCH 4/5] can: add portable CAN/CAN-FD frame definitions
 
 Introduce motors_frame.h with Linux UAPI-compatible CAN/CAN-FD frame
 layouts for non-Linux builds and include it from the ISO headers.

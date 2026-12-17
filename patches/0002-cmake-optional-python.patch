@@ -1,7 +1,7 @@
-From 6f79b2eb680717b1bfdbfb638ef86be4b1b295d9 Mon Sep 17 00:00:00 2001
+From efb9d76ad7c6f2934e26305ede5b8ab7f97084c8 Mon Sep 17 00:00:00 2001
 From: wentywenty <2321901849@qq.com>
-Date: Thu, 17 Dec 2026 17:52:21 +0800
-Subject: [PATCH 2/6] cmake: make Python bindings optional and guard pthread
+Date: Thu, 17 Dec 2026 18:21:06 +0800
+Subject: [PATCH 2/5] cmake: make Python bindings optional and guard pthread
 
 Add MOTORS_BUILD_PYTHON to guard Python/pybind11 lookup and targets, and
 only link pthread on non-Windows platforms.
