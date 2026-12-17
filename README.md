@@ -5,10 +5,10 @@
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-3776AB)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-GPL--3.0--only-blue)](LICENSE)
 
-Python bindings for the RoboParty ROMOMO joint module motor SDK (`motors_py`).
+Python bindings for the RoboParty ROMOMO joint module motor SDK (`romomo`).
 
 - **PyPI distribution:** `romomo`
-- **Python import:** `motors_py`
+- **Python import:** `romomo`
 - **Repository:** https://github.com/Roboparty/ROMOMO-pip
 - **Product / documentation:** https://roboparty.com/products/ROMOMO
 - **Organization:** https://github.com/Roboparty
@@ -47,7 +47,7 @@ pip install romomo
 Then import the module:
 
 ```python
-import motors_py
+import romomo
 ```
 
 ### Windows driver
@@ -76,19 +76,19 @@ Optional environment variables:
 ## Usage
 
 ```python
-import motors_py
+import romomo
 
-print(motors_py.MotorControlMode.MIT)
-print([name for name in dir(motors_py) if not name.startswith("_")])
+print(romomo.MotorControlMode.MIT)
+print([name for name in dir(romomo) if not name.startswith("_")])
 ```
 
 Creating a motor driver instance (low-level API; choose the `motor_type`,
 `motor_model` and interface arguments for your hardware):
 
 ```python
-import motors_py
+import romomo
 
-motor = motors_py.MotorDriver.create_motor(
+motor = romomo.MotorDriver.create_motor(
     motor_id=1,
     interface_type="canfd",       # "can"/"canfd"/"ethercanfd"; Linux uses SocketCAN, Windows uses gs_usb
     interface="can0",
@@ -154,6 +154,8 @@ filename order by `scripts/prepare.py`:
   and header includes.
 - `0005-xyn-canfd-interface.patch`: route the XYN CAN-FD driver through the
   `MotorsCANFD` interface.
+- `0006-python-module-name.patch`: build the Python extension as `romomo`
+  (`import romomo`).
 
 `prepare.py` is idempotent and tries a 3-way merge when upstream context shifts.
 After updating the `roboparty_motors` submodule, run `python scripts/prepare.py`

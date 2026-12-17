@@ -8,7 +8,7 @@ index 25efca7..e25c3fe 100644
  find_package(Eigen3 REQUIRED)
 -find_package(Python3 COMPONENTS Interpreter Development REQUIRED)
 -find_package(pybind11 REQUIRED)
-+option(MOTORS_BUILD_PYTHON "Build the motors_py Python bindings" ON)
++option(MOTORS_BUILD_PYTHON "Build the Python bindings" ON)
 +if(MOTORS_BUILD_PYTHON)
 +    find_package(Python3 COMPONENTS Interpreter Development REQUIRED)
 +    find_package(pybind11 REQUIRED)

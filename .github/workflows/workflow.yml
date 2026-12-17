@@ -78,7 +78,7 @@ jobs:
           python -m venv .venv-test
           .venv-test/bin/python -m pip install --upgrade pip
           .venv-test/bin/python -m pip install wheelhouse/*.whl
-          .venv-test/bin/python -c "import motors_py; print('motors_py import OK')"
+          .venv-test/bin/python -c "import romomo; print('romomo import OK')"
 
       - name: Smoke test wheel (Windows)
         if: runner.os == 'Windows'
@@ -87,7 +87,7 @@ jobs:
           python -m venv .venv-test
           .\.venv-test\Scripts\python.exe -m pip install --upgrade pip
           .\.venv-test\Scripts\python.exe -m pip install (Get-ChildItem wheelhouse\*.whl | ForEach-Object { $_.FullName })
-          .\.venv-test\Scripts\python.exe -c "import motors_py; print('motors_py import OK')"
+          .\.venv-test\Scripts\python.exe -c "import romomo; print('romomo import OK')"
 
       - uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,23 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -110,6 +110,7 @@
+   )
+ 
+   target_link_libraries(motors_py PUBLIC motors)
++  set_target_properties(motors_py PROPERTIES OUTPUT_NAME romomo)
+ 
+   set(PYTHON_INSTALL_DIR "lib/python${Python3_VERSION_MAJOR}.${Python3_VERSION_MINOR}/site-packages")
+ 
+diff --git a/src/pybind_module.cpp b/src/pybind_module.cpp
+--- a/src/pybind_module.cpp
++++ b/src/pybind_module.cpp
+@@ -12,7 +12,7 @@
+ 
+ namespace py = pybind11;
+ 
+-PYBIND11_MODULE(motors_py, m) {
++PYBIND11_MODULE(romomo, m) {
+     m.doc() = "Motor Driver Python SDK"; 
+ 
+     py::enum_<MotorDriver::MotorControlMode_e>(m, "MotorControlMode")

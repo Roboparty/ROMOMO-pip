@@ -102,7 +102,7 @@ else()
 endif()
 
 # Wheel packaging: place the pybind extension at the wheel root so
-# scikit-build-core produces an importable top-level `motors_py` module.
+# scikit-build-core produces an importable top-level `romomo` module.
 if(MOTORS_BUILD_PYTHON AND TARGET motors_py)
   install(FILES "$<TARGET_FILE:motors_py>" DESTINATION .)
 endif()
