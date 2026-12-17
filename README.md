@@ -121,7 +121,7 @@ motor = motors_py.MotorDriver.create_motor(
 ```bash
 git clone --recursive https://github.com/Roboparty/ROMOMO-pip.git
 cd ROMOMO-pip
-sh scripts/prepare.sh
+python scripts/prepare.py   # Windows / Linux / macOS
 pip install .
 ```
 
@@ -156,8 +156,9 @@ filename order by `scripts/prepare.sh`:
   `MotorsCANFD` interface.
 
 `prepare.sh` is idempotent and tries a 3-way merge when upstream context shifts.
-After updating the `roboparty_motors` submodule, run `sh scripts/prepare.sh` and
-refresh only the patch that fails instead of editing the submodule.
+After updating the `roboparty_motors` submodule, run `python scripts/prepare.py`
+(`sh scripts/prepare.sh` is a POSIX wrapper) and refresh only the patch that
+fails instead of editing the submodule.
 
 ## CI/CD
 
