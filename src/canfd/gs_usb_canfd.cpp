@@ -154,7 +154,7 @@ class GsUsbCANFD final : public MotorsCANFD
 };
 }  // namespace
 
-std::shared_ptr<MotorsCANFD> create_canfd(const std::string& interface)
+std::shared_ptr<MotorsCANFD> create_gsusb_canfd(const std::string& interface)
 {
   return std::make_shared<GsUsbCANFD>(interface);
 }

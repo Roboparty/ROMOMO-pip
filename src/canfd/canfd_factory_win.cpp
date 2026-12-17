@@ -44,7 +44,7 @@ std::shared_ptr<MotorsCANFD> MotorsCANFD::get(const std::string& interface,
       return it->second;
     }
 
-  auto instance = motors_win::create_canfd(interface);
+  auto instance = motors_win::create_gsusb_canfd(interface);
   g_instances.emplace(cache_key, instance);
   return instance;
 }

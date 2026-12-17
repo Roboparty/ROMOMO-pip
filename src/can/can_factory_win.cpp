@@ -43,8 +43,8 @@ std::shared_ptr<MotorsCAN> MotorsCAN::get(const std::string& interface,
       return it->second;
     }
 
-  auto instance = use_slcan ? motors_win::create_slcan(interface)
-                            : motors_win::create_can(interface);
+  auto instance = use_slcan ? motors_win::create_slcan_can(interface)
+                            : motors_win::create_gsusb_can(interface);
   g_instances.emplace(cache_key, instance);
   return instance;
 }

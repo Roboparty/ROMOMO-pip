@@ -471,7 +471,7 @@ class SlcanCAN final : public MotorsCAN
 };
 }  // namespace
 
-std::shared_ptr<MotorsCAN> create_slcan(const std::string& interface)
+std::shared_ptr<MotorsCAN> create_slcan_can(const std::string& interface)
 {
   return std::make_shared<SlcanCAN>(interface);
 }

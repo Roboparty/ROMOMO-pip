@@ -5,8 +5,7 @@
 //
 // The upstream factories (MotorsCAN::get / MotorsCANFD::get) are implemented
 // by can_factory_win.cpp / canfd_factory_win.cpp in this addon.  Those call
-// the create_* helpers below; the concrete gs_usb/WinUSB transport is stubbed
-// in gs_usb_can.cpp / gs_usb_canfd.cpp and will be filled in next.
+// the backend-specific create_* helpers below.
 
 #pragma once
 
@@ -18,13 +17,15 @@ class MotorsCANFD;
 
 namespace motors_win
 {
-/// Interface naming (parsed by gs_usb_device.cpp later):
+/// gs_usb (libusb / WinUSB) classic CAN backend.
+/// Interface naming (parsed by gs_usb/gs_usb_libusb.cpp):
 ///   "can0" .. "can3"     -> gs_usb device 0, channel 0..3
 ///   "gsusb<dev>:ch<ch>"  -> explicit device/channel for multi-adapter setups
-std::shared_ptr<MotorsCAN> create_can(const std::string& interface);
+std::shared_ptr<MotorsCAN> create_gsusb_can(const std::string& interface);
 
-std::shared_ptr<MotorsCANFD> create_canfd(const std::string& interface);
+/// gs_usb (libusb / WinUSB) CAN-FD backend.
+std::shared_ptr<MotorsCANFD> create_gsusb_canfd(const std::string& interface);
 
 /// Create a slcan (serial ASCII CAN) classic-CAN backend.
-std::shared_ptr<MotorsCAN> create_slcan(const std::string& interface);
+std::shared_ptr<MotorsCAN> create_slcan_can(const std::string& interface);
 }  // namespace motors_win

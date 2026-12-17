@@ -141,7 +141,7 @@ class GsUsbCAN final : public MotorsCAN
 };
 }  // namespace
 
-std::shared_ptr<MotorsCAN> create_can(const std::string& interface)
+std::shared_ptr<MotorsCAN> create_gsusb_can(const std::string& interface)
 {
   return std::make_shared<GsUsbCAN>(interface);
 }
