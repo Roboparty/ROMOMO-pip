@@ -42,7 +42,7 @@ import romomo
 | SocketCAN 内核驱动适配器 | 支持 | — |
 | gs_usb / candleLight 兼容适配器（[RoboParty EtherCANFD](https://github.com/Roboparty/EtherCANFD)、CANable 等） | 通过 SocketCAN 支持 | 通过 libusb / WinUSB 支持 |
 | ZLG 周立功 USBCANFD（[Linux DKMS 驱动](https://github.com/wentywenty/zlg-deb)） | 通过 SocketCAN 内核驱动支持 | 支持（需安装 ZLG SDK，不内置 `zlgcan.dll`） |
-| 广成 GCAN / gfcan USB-CANFD | 通过 SocketCAN 内核驱动支持（若内核驱动可用） | **Coming soon** |
+| 广成 GCAN / gfcan USBCANFD | 通过 SocketCAN 内核驱动支持（若内核驱动可用） | 支持（需安装 GCAN SDK，不内置 `ECANFDVCI64.dll`） |
 
 ### Linux
 
@@ -65,7 +65,14 @@ ZLG 周立功 USBCANFD 通过厂商 `zlgcan.dll` SDK 支持：安装 ZLG 驱动�
 - 环境变量：`MOTORS_ZLG_BITRATE`（默认 `1000000`）、`MOTORS_ZLG_DBITRATE`（默认
   `5000000`）、`MOTORS_ZLG_TERMINATION`（默认 `1`）。
 
-广成 GCAN / gfcan 后端 **Coming soon**。
+广成 GCAN / gfcan USBCANFD 通过厂商 `ECANFDVCI64.dll`（以及 `GCANUSB_x64.dll`）
+SDK 支持：安装 GCAN 驱动并将 DLL 加入 `PATH`、放到可执行程序目录，或设置环境变量
+`MOTORS_GCAN_DLL`。本仓库不二次分发这些 DLL。
+
+- 接口名：`gcan:<设备号>:<通道>`（或 `gfcan:<设备号>:<通道>`），通道为 `0` / `1`；
+- 可选波特率后缀：`gcan:0:0@1000000/5000000`；
+- 环境变量：`MOTORS_GCAN_BITRATE`（默认 `1000000`）、`MOTORS_GCAN_DBITRATE`（默认
+  `5000000`）。
 
 接口命名：
 

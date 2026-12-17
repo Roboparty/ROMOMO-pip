@@ -42,7 +42,7 @@ Supported Python versions: **3.10, 3.11, 3.12**.
 | SocketCAN kernel-driver adapters | Supported | — |
 | gs_usb / candleLight compatible adapters ([RoboParty EtherCANFD](https://github.com/Roboparty/EtherCANFD), CANable compatible) | Supported via SocketCAN | Supported via libusb / WinUSB |
 | ZLG 周立功 USBCANFD ([Linux DKMS driver](https://github.com/wentywenty/zlg-deb)) | Supported via SocketCAN kernel driver | Supported (requires ZLG SDK, `zlgcan.dll` not bundled) |
-| 广成 GCAN / gfcan USB-CANFD | Supported via SocketCAN kernel driver (if available) | **Coming soon** |
+| 广成 GCAN / gfcan USBCANFD | Supported via SocketCAN kernel driver (if available) | Supported (requires GCAN SDK, `ECANFDVCI64.dll` not bundled) |
 
 ### Linux
 
@@ -72,7 +72,15 @@ to the executable, or set `MOTORS_ZLG_DLL`). The DLL is not redistributed here.
   `MOTORS_ZLG_DBITRATE` (default `5000000`), `MOTORS_ZLG_TERMINATION`
   (default `1`).
 
-广成 GCAN/gfcan backend is coming soon.
+广成 GCAN/gfcan USBCANFD is supported through the vendor
+`ECANFDVCI64.dll` SDK (with `GCANUSB_x64.dll`): install the GCAN driver and put
+the DLLs in `PATH`, next to the executable, or set `MOTORS_GCAN_DLL`. The DLLs
+are not redistributed here.
+
+- Interface names: `gcan:<dev>:<ch>` (or `gfcan:<dev>:<ch>`), channels `0`/`1`.
+- Optional bitrate suffix: `gcan:0:0@1000000/5000000`.
+- Environment variables: `MOTORS_GCAN_BITRATE` (default `1000000`),
+  `MOTORS_GCAN_DBITRATE` (default `5000000`).
 
 Interface names:
 

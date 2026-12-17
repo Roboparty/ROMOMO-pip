@@ -32,4 +32,8 @@ std::shared_ptr<MotorsCAN> create_slcan_can(const std::string& interface);
 /// ZLG USBCANFD (zlgcan.dll) classic-CAN and CAN-FD backends.
 std::shared_ptr<MotorsCAN> create_zlg_can(const std::string& interface);
 std::shared_ptr<MotorsCANFD> create_zlg_canfd(const std::string& interface);
+
+/// GCAN USBCANFD (ECANFDVCI64.dll) classic-CAN and CAN-FD backends.
+std::shared_ptr<MotorsCAN> create_gcan_can(const std::string& interface);
+std::shared_ptr<MotorsCANFD> create_gcan_canfd(const std::string& interface);
 }  // namespace motors_win

@@ -82,14 +82,17 @@ if(NOT DEFINED MOTORS_WIN_CAN_SOURCES)
       "${_mwin}/src/slcan/slcan_can.cpp"
       "${_mwin}/src/slcan/serial_port.cpp"
       "${_mwin}/src/zlg/zlg_library.cpp"
-      "${_mwin}/src/zlg/zlg_can.cpp")
+      "${_mwin}/src/zlg/zlg_can.cpp"
+      "${_mwin}/src/gcan/gcan_library.cpp"
+      "${_mwin}/src/gcan/gcan_can.cpp")
 endif()
 
 if(NOT DEFINED MOTORS_WIN_CANFD_SOURCES)
   set(MOTORS_WIN_CANFD_SOURCES
       "${_mwin}/src/canfd/canfd_factory_win.cpp"
       "${_mwin}/src/canfd/gs_usb_canfd.cpp"
-      "${_mwin}/src/zlg/zlg_canfd.cpp")
+      "${_mwin}/src/zlg/zlg_canfd.cpp"
+      "${_mwin}/src/gcan/gcan_canfd.cpp")
 endif()
 
 add_subdirectory("${MOTORS_UPSTREAM_DIR}"
@@ -107,7 +110,8 @@ foreach(_target motors_can motors_canfd)
       "${_mwin}/src"
       "${_mwin}/src/gs_usb"
       "${_mwin}/src/slcan"
-      "${_mwin}/src/zlg")
+      "${_mwin}/src/zlg"
+      "${_mwin}/src/gcan")
   endif()
 endforeach()
 if(WIN32 AND TARGET motors_can AND DEFINED MOTORS_ZLG_SDK_DIR)

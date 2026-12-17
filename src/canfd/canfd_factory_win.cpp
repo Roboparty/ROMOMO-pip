@@ -32,7 +32,8 @@ std::shared_ptr<MotorsCANFD> MotorsCANFD::get(const std::string& interface,
     }
 
   if (backend != "socketcan" && backend != "gsusb" &&
-      backend != "winusb" && backend != "zlg")
+      backend != "winusb" && backend != "zlg" && backend != "gcan" &&
+      backend != "gfcan")
     {
       throw std::runtime_error("Unknown CANFD backend on Windows: " + backend);
     }
@@ -46,8 +47,22 @@ std::shared_ptr<MotorsCANFD> MotorsCANFD::get(const std::string& interface,
     }
 
   const bool use_zlg = backend == "zlg" || interface.rfind("zlg:", 0) == 0;
-  auto instance = use_zlg ? motors_win::create_zlg_canfd(interface)
-                          : motors_win::create_gsusb_canfd(interface);
+  const bool use_gcan = backend == "gcan" || backend == "gfcan" ||
+                        interface.rfind("gcan:", 0) == 0 ||
+                        interface.rfind("gfcan:", 0) == 0;
+  std::shared_ptr<MotorsCANFD> instance;
+  if (use_zlg)
+    {
+      instance = motors_win::create_zlg_canfd(interface);
+    }
+  else if (use_gcan)
+    {
+      instance = motors_win::create_gcan_canfd(interface);
+    }
+  else
+    {
+      instance = motors_win::create_gsusb_canfd(interface);
+    }
   g_instances.emplace(cache_key, instance);
   return instance;
 }
