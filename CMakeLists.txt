@@ -33,7 +33,7 @@ endif()
 
 if(NOT EXISTS "${MOTORS_UPSTREAM_DIR}/src/protocol/motors_frame.h")
   message(FATAL_ERROR
-    "roboparty_motors is not patched. Run scripts/prepare.sh first.")
+    "roboparty_motors is not patched. Run scripts/prepare.py first.")
 endif()
 
 set(_mwin "${CMAKE_CURRENT_SOURCE_DIR}")

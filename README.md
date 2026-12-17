@@ -142,7 +142,7 @@ this repository (`ROMOMO-pip`), not in the submodule.
 ### Patches
 
 Compatibility patches are split by concern under `patches/` and applied in
-filename order by `scripts/prepare.sh`:
+filename order by `scripts/prepare.py`:
 
 - `0001-cmake-msvc-ccache-portable.patch`: MSVC flags, optional ccache, disable
   `-march=native` for portable wheels.
@@ -155,7 +155,7 @@ filename order by `scripts/prepare.sh`:
 - `0005-xyn-canfd-interface.patch`: route the XYN CAN-FD driver through the
   `MotorsCANFD` interface.
 
-`prepare.sh` is idempotent and tries a 3-way merge when upstream context shifts.
+`prepare.py` is idempotent and tries a 3-way merge when upstream context shifts.
 After updating the `roboparty_motors` submodule, run `python scripts/prepare.py`
 and refresh only the patch that fails instead of editing the submodule.
 
