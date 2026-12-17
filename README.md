@@ -13,6 +13,7 @@ Python SDK for RoboParty ROMOMO joint modules. · [简体中文](README.zh-CN.md
 - **SDK repository / issues:** https://github.com/Roboparty/ROMOMO-pip
 - **Adapter firmware / protocol code (RoboParty EtherCANFD):** https://github.com/Roboparty/EtherCANFD
 - **ZLG USBCANFD Linux driver (DKMS / SocketCAN):** https://github.com/wentywenty/zlg-deb
+- **Third-party SDK download links / sources:** [thirdparty/README.md](thirdparty/README.md)
 
 ## Installation
 

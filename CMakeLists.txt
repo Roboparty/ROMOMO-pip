@@ -47,21 +47,25 @@ if(WIN32)
       "https://www.zlg.cn/data/upload/software/Can/CAN_lib.zip"
       CACHE STRING "ZLG USBCANFD SDK zip URL")
   if(NOT DEFINED MOTORS_ZLG_SDK_DIR OR "${MOTORS_ZLG_SDK_DIR}" STREQUAL "")
-    set(_zlg_root "${CMAKE_CURRENT_BINARY_DIR}/zlg_sdk")
-    set(MOTORS_ZLG_SDK_DIR "${_zlg_root}/zlgcan_x64")
+    set(_zlg_cache "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/zlg/CAN_lib.zip")
+    set(_zlg_extract "${CMAKE_CURRENT_BINARY_DIR}/zlg_sdk")
+    set(MOTORS_ZLG_SDK_DIR "${_zlg_extract}/zlgcan_x64")
     if(NOT EXISTS "${MOTORS_ZLG_SDK_DIR}/zlgcan.h")
-      message(STATUS "Downloading ZLG USBCANFD SDK headers...")
-      file(MAKE_DIRECTORY "${_zlg_root}")
-      set(_zlg_zip "${_zlg_root}/CAN_lib.zip")
-      file(DOWNLOAD "${MOTORS_ZLG_SDK_URL}" "${_zlg_zip}"
-           SHOW_PROGRESS STATUS _zlg_download_status)
-      list(GET _zlg_download_status 0 _zlg_download_code)
-      list(GET _zlg_download_status 1 _zlg_download_error)
-      if(NOT _zlg_download_code EQUAL 0)
-        message(FATAL_ERROR "Failed to download ZLG SDK: ${_zlg_download_error}")
+      file(MAKE_DIRECTORY "${_zlg_extract}")
+      if(NOT EXISTS "${_zlg_cache}")
+        message(STATUS "Downloading ZLG USBCANFD SDK (source: ${MOTORS_ZLG_SDK_URL})")
+        get_filename_component(_zlg_cache_dir "${_zlg_cache}" DIRECTORY)
+        file(MAKE_DIRECTORY "${_zlg_cache_dir}")
+        file(DOWNLOAD "${MOTORS_ZLG_SDK_URL}" "${_zlg_cache}"
+             SHOW_PROGRESS STATUS _zlg_download_status)
+        list(GET _zlg_download_status 0 _zlg_download_code)
+        list(GET _zlg_download_status 1 _zlg_download_error)
+        if(NOT _zlg_download_code EQUAL 0)
+          message(FATAL_ERROR "Failed to download ZLG SDK: ${_zlg_download_error}")
+        endif()
       endif()
-      execute_process(COMMAND "${CMAKE_COMMAND}" -E tar xzf "${_zlg_zip}"
-                      WORKING_DIRECTORY "${_zlg_root}"
+      execute_process(COMMAND "${CMAKE_COMMAND}" -E tar xzf "${_zlg_cache}"
+                      WORKING_DIRECTORY "${_zlg_extract}"
                       RESULT_VARIABLE _zlg_extract_result)
       if(NOT _zlg_extract_result EQUAL 0)
         message(FATAL_ERROR "Failed to extract ZLG SDK zip")

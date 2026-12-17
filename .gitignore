@@ -9,3 +9,10 @@ dist/
 wheelhouse/
 .venv-test/
 .venv/
+thirdparty/**/*.zip
+thirdparty/**/*.rar
+thirdparty/**/*.dll
+thirdparty/**/*.lib
+thirdparty/**/*.so
+thirdparty/**/*.h
+thirdparty/**/*.pdf

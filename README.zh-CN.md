@@ -13,6 +13,7 @@ RoboParty ROMOMO 关节模组 Python SDK。 · [English](README.md)
 - **SDK 仓库 / 问题反馈：**https://github.com/Roboparty/ROMOMO-pip
 - **适配器固件 / 协议代码（RoboParty EtherCANFD）：**https://github.com/Roboparty/EtherCANFD
 - **ZLG USBCANFD Linux 驱动（DKMS / SocketCAN）：**https://github.com/wentywenty/zlg-deb
+- **第三方适配器 SDK 下载网址与来源：** [thirdparty/README.md](thirdparty/README.md)
 
 ## 安装
 
