@@ -12,6 +12,7 @@ Python SDK for RoboParty ROMOMO joint modules. · [简体中文](README.zh-CN.md
 - **ROMOMO main repository:** https://github.com/Roboparty/ROMOMO
 - **SDK repository / issues:** https://github.com/Roboparty/ROMOMO-pip
 - **Adapter firmware / protocol code (RoboParty EtherCANFD):** https://github.com/Roboparty/EtherCANFD
+- **ZLG USBCANFD Linux driver (DKMS / SocketCAN):** https://github.com/wentywenty/zlg-deb
 
 ## Installation
 
@@ -40,7 +41,7 @@ Supported Python versions: **3.10, 3.11, 3.12**.
 |---|---|---|
 | SocketCAN kernel-driver adapters | Supported | — |
 | gs_usb / candleLight compatible adapters ([RoboParty EtherCANFD](https://github.com/Roboparty/EtherCANFD), CANable compatible) | Supported via SocketCAN | Supported via libusb / WinUSB |
-| ZLG 周立功 USBCANFD | Supported via SocketCAN kernel driver | **Coming soon** |
+| ZLG 周立功 USBCANFD ([Linux DKMS driver](https://github.com/wentywenty/zlg-deb)) | Supported via SocketCAN kernel driver | **Coming soon** |
 | 广成 GCAN / gfcan USB-CANFD | Supported via SocketCAN kernel driver (if available) | **Coming soon** |
 
 ### Linux
