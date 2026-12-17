@@ -65,6 +65,26 @@ pip install .
 `roboparty_motors` is a read-only upstream submodule. Local changes belong in
 this repository (`ROMOMO-pip`), not in the submodule.
 
+### Patches
+
+Compatibility patches are split by concern under `patches/` and applied in
+filename order by `scripts/prepare.sh`:
+
+- `0001-cmake-msvc-ccache-portable.patch`: MSVC flags, optional ccache, disable
+  `-march=native` for portable wheels.
+- `0002-cmake-optional-python.patch`: optional Python bindings and non-Windows
+  pthread linkage.
+- `0003-windows-can-backend-sources.patch`: use the Windows gs_usb backend
+  sources in the CAN/CAN-FD target CMake files.
+- `0004-portable-can-frame-header.patch`: portable CAN/CAN-FD frame definitions
+  and header includes.
+- `0005-xyn-canfd-interface.patch`: route the XYN CAN-FD driver through the
+  `MotorsCANFD` interface.
+
+`prepare.sh` is idempotent and tries a 3-way merge when upstream context shifts.
+After updating the `roboparty_motors` submodule, run `sh scripts/prepare.sh` and
+refresh only the patch that fails instead of editing the submodule.
+
 ## License
 
 GPL-3.0-only. See [LICENSE](LICENSE).

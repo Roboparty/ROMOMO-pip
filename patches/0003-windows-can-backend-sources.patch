@@ -1,0 +1,41 @@
+diff --git a/src/protocol/can/CMakeLists.txt b/src/protocol/can/CMakeLists.txt
+index 3c3d952..bdc7bc7 100644
+--- a/src/protocol/can/CMakeLists.txt
++++ b/src/protocol/can/CMakeLists.txt
+@@ -1,7 +1,15 @@
+ # SPDX-License-Identifier: GPL-3.0
+ # Copyright (C) 2025-2026 Luo1imasi
+ # Copyright (C) 2026 wentywenty
+-file(GLOB CAN_SRCS *.cpp)
++if(WIN32)
++  if(NOT MOTORS_WIN_CAN_SOURCES)
++    message(FATAL_ERROR
++      "motors_can on Windows needs MOTORS_WIN_CAN_SOURCES (configure via ROMOMO-pip)")
++  endif()
++  set(CAN_SRCS ${MOTORS_WIN_CAN_SOURCES})
++else()
++  file(GLOB CAN_SRCS *.cpp)
++endif()
+ add_library(motors_can STATIC ${CAN_SRCS})
+ target_include_directories(motors_can
+   PUBLIC
+diff --git a/src/protocol/canfd/CMakeLists.txt b/src/protocol/canfd/CMakeLists.txt
+index 762418d..28aec9e 100644
+--- a/src/protocol/canfd/CMakeLists.txt
++++ b/src/protocol/canfd/CMakeLists.txt
+@@ -1,6 +1,14 @@
+ # SPDX-License-Identifier: GPL-3.0
+ # Copyright (C) 2026 wentywenty
+-file(GLOB CANFD_SRCS *.cpp)
++if(WIN32)
++  if(NOT MOTORS_WIN_CANFD_SOURCES)
++    message(FATAL_ERROR
++      "motors_canfd on Windows needs MOTORS_WIN_CANFD_SOURCES (configure via ROMOMO-pip)")
++  endif()
++  set(CANFD_SRCS ${MOTORS_WIN_CANFD_SOURCES})
++else()
++  file(GLOB CANFD_SRCS *.cpp)
++endif()
+ add_library(motors_canfd STATIC ${CANFD_SRCS})
+ target_include_directories(motors_canfd
+   PUBLIC

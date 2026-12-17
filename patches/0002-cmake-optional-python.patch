@@ -1,0 +1,77 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 25efca7..e25c3fe 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -31,11 +31,17 @@ find_package(Boost COMPONENTS system)
+ find_package(spdlog REQUIRED)
+ find_package(fmt REQUIRED)
+ find_package(Eigen3 REQUIRED)
+-find_package(Python3 COMPONENTS Interpreter Development REQUIRED)
+-find_package(pybind11 REQUIRED)
++option(MOTORS_BUILD_PYTHON "Build the motors_py Python bindings" ON)
++if(MOTORS_BUILD_PYTHON)
++    find_package(Python3 COMPONENTS Interpreter Development REQUIRED)
++    find_package(pybind11 REQUIRED)
++endif()
+ 
+ set(PUBLIC_DEPENDENCIES
+-    fmt::fmt spdlog::spdlog ${Boost_LIBRARIES} pthread Eigen3::Eigen)
++    fmt::fmt spdlog::spdlog ${Boost_LIBRARIES} Eigen3::Eigen)
++if(NOT WIN32)
++    list(APPEND PUBLIC_DEPENDENCIES pthread)
++endif()
+ 
+ add_subdirectory(src)
+ 
+@@ -91,30 +97,32 @@ install(FILES
+   DESTINATION lib/cmake/roboparty_motors
+ )
+ 
+-pybind11_add_module(motors_py
+-  src/pybind_module.cpp
+-)
++if(MOTORS_BUILD_PYTHON)
++  pybind11_add_module(motors_py
++    src/pybind_module.cpp
++  )
+ 
+-target_include_directories(motors_py
+-  PUBLIC
+-  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+-  $<INSTALL_INTERFACE:include>
+-  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
+-)
++  target_include_directories(motors_py
++    PUBLIC
++    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
++    $<INSTALL_INTERFACE:include>
++    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
++  )
+ 
+-target_link_libraries(motors_py PUBLIC motors)
++  target_link_libraries(motors_py PUBLIC motors)
+ 
+-set(PYTHON_INSTALL_DIR "lib/python${Python3_VERSION_MAJOR}.${Python3_VERSION_MINOR}/site-packages")
++  set(PYTHON_INSTALL_DIR "lib/python${Python3_VERSION_MAJOR}.${Python3_VERSION_MINOR}/site-packages")
+ 
+-install(TARGETS motors_py
+-  LIBRARY DESTINATION ${PYTHON_INSTALL_DIR}
+-  ARCHIVE DESTINATION ${PYTHON_INSTALL_DIR}
+-  RUNTIME DESTINATION ${PYTHON_INSTALL_DIR}
+-)
++  install(TARGETS motors_py
++    LIBRARY DESTINATION ${PYTHON_INSTALL_DIR}
++    ARCHIVE DESTINATION ${PYTHON_INSTALL_DIR}
++    RUNTIME DESTINATION ${PYTHON_INSTALL_DIR}
++  )
+ 
+-install(FILES scripts/motor_ota.py
+-  DESTINATION ${PYTHON_INSTALL_DIR}
+-)
++  install(FILES scripts/motor_ota.py
++    DESTINATION ${PYTHON_INSTALL_DIR}
++  )
++endif()
+ 
+ if(ament_cmake_FOUND)
+     ament_export_libraries(motors dm_motors evo_motors lro_motors rp_motors xyn_motors motors_can motors_canfd)

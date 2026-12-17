@@ -1,0 +1,96 @@
+diff --git a/src/protocol/can_iso.hpp b/src/protocol/can_iso.hpp
+index e27ae0d..0a85b1d 100644
+--- a/src/protocol/can_iso.hpp
++++ b/src/protocol/can_iso.hpp
+@@ -3,7 +3,7 @@
+ 
+ #pragma once
+ 
+-#include <linux/can.h>
++#include "motors_frame.h"
+ #include <functional>
+ #include <memory>
+ #include <string>
+diff --git a/src/protocol/canfd_iso.hpp b/src/protocol/canfd_iso.hpp
+index bb3142d..33ff9ac 100644
+--- a/src/protocol/canfd_iso.hpp
++++ b/src/protocol/canfd_iso.hpp
+@@ -3,7 +3,7 @@
+ 
+ #pragma once
+ 
+-#include <linux/can.h>
++#include "motors_frame.h"
+ #include <functional>
+ #include <memory>
+ #include <string>
+diff --git a/src/protocol/motors_frame.h b/src/protocol/motors_frame.h
+new file mode 100644
+index 0000000..1404773
+--- /dev/null
++++ b/src/protocol/motors_frame.h
+@@ -0,0 +1,64 @@
++// SPDX-License-Identifier: GPL-3.0
++// Copyright (C) 2026 RoboParty
++//
++// Portable CAN / CAN-FD frame definitions.
++//
++// On Linux (and any host with SocketCAN) this defers to the kernel UAPI.  On
++// Windows there is no <linux/can.h>, so a byte-for-byte compatible subset is
++// provided here.  The layout MUST stay identical to the Linux UAPI: the motor
++// wire protocol and the gs_usb / EtherCANFD transports depend on it.
++
++#pragma once
++
++#ifdef __linux__
++#include <linux/can.h>
++#else
++
++#include <stdint.h>
++
++#ifdef __cplusplus
++#define MOTORS_FRAME_ALIGN alignas(8)
++#else
++#define MOTORS_FRAME_ALIGN
++#endif
++
++/* CAN ID flags (Linux UAPI values). */
++#define CAN_EFF_FLAG 0x80000000U
++#define CAN_RTR_FLAG 0x40000000U
++#define CAN_ERR_FLAG 0x20000000U
++
++/* ID masks. */
++#define CAN_SFF_MASK 0x000007FFU
++#define CAN_EFF_MASK 0x1FFFFFFFU
++#define CAN_ERR_MASK 0x1FFFFFFFU
++
++/* CAN-FD flags. */
++#define CANFD_BRS 0x01
++#define CANFD_ESI 0x02
++
++/* SocketCAN option number, kept for source compatibility. */
++#ifndef CAN_RAW_FD_FRAMES
++#define CAN_RAW_FD_FRAMES 5
++#endif
++
++struct can_frame
++{
++  uint32_t can_id;
++  uint8_t can_dlc;
++  uint8_t __pad;
++  uint8_t __res0;
++  uint8_t __res1;
++  MOTORS_FRAME_ALIGN uint8_t data[8];
++};
++
++struct canfd_frame
++{
++  uint32_t can_id;
++  uint8_t len;
++  uint8_t flags;
++  uint8_t __res0;
++  uint8_t __res1;
++  MOTORS_FRAME_ALIGN uint8_t data[64];
++};
++
++#endif /* __linux__ */
