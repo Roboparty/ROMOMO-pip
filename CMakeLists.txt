@@ -5,7 +5,7 @@
 #
 # Setup:
 #   1. git submodule update --init --recursive
-#   2. python scripts/prepare.py   (applies patches/*.patch)
+#   2. python patches/patch.py   (applies patches/*.patch)
 #   3. Configure with vcpkg for fmt/spdlog/boost/eigen/libusb (pybind optional):
 #
 #      cmake -B build -S . -G Ninja ^
@@ -33,7 +33,7 @@ endif()
 
 if(NOT EXISTS "${MOTORS_UPSTREAM_DIR}/src/protocol/motors_frame.h")
   message(FATAL_ERROR
-    "roboparty_motors is not patched. Run scripts/prepare.py first.")
+    "roboparty_motors is not patched. Run patches/patch.py first.")
 endif()
 
 set(_mwin "${CMAKE_CURRENT_SOURCE_DIR}")

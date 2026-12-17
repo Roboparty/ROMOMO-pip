@@ -24,7 +24,7 @@ about: Submit a code or documentation change / 提交代码或文档变更
 
 ## Testing / 测试
 
-- [ ] `python scripts/prepare.py` succeeds
+- [ ] `python patches/patch.py` succeeds
 - [ ] Wheel builds successfully (`python -m build --wheel`)
 - [ ] `import romomo` smoke test passes
 - [ ] Tested on: [Linux x86_64 / Windows x64]

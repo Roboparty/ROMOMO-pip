@@ -51,7 +51,7 @@ jobs:
           python -m pip install --upgrade pip build
 
       - name: Prepare submodule patches
-        run: python scripts/prepare.py
+        run: python patches/patch.py
 
       - name: Build wheel
         shell: bash
