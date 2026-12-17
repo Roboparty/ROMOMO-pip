@@ -4,7 +4,7 @@
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-3776AB)](https://pypi.org/project/romomo/)
 [![License](https://img.shields.io/badge/license-GPL--3.0--only-blue)](LICENSE)
 
-Python SDK for RoboParty ROMOMO joint modules.
+Python SDK for RoboParty ROMOMO joint modules. · [简体中文](README.zh-CN.md)
 
 - **PyPI package:** `romomo`
 - **Python import:** `romomo`
