@@ -29,7 +29,6 @@ keywords = [
   "can",
   "canfd",
   "socketcan",
-  "slcan",
   "gs_usb",
   "winusb",
 ]

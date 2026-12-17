@@ -16,8 +16,8 @@ labels: triage
 - Architecture: [x86_64 / x64]
 - Python version: [3.10 / 3.11 / 3.12]
 - `romomo` version: <!-- e.g. 0.1.0 -->
-- CAN adapter / firmware: <!-- e.g. RoboParty EtherCANFD, ZLG, GCAN, slcan -->
-- Interface / backend: <!-- e.g. can0, gsusb0:ch0, slcan:COM3 -->
+- CAN adapter / firmware: <!-- e.g. RoboParty EtherCANFD, ZLG, GCAN -->
+- Interface / backend: <!-- e.g. can0, gsusb0:ch0 -->
 - Motor type / model: <!-- e.g. LRO / XYN -->
 
 ## What happened / 现象
