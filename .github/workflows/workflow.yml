@@ -145,3 +145,5 @@ jobs:
         run: ls -l dist
       - name: Publish to PyPI (Trusted Publishing)
         uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true
