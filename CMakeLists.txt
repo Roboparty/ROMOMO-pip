@@ -64,11 +64,14 @@ if(WIN32)
           message(FATAL_ERROR "Failed to download ZLG SDK: ${_zlg_download_error}")
         endif()
       endif()
-      execute_process(COMMAND "${CMAKE_COMMAND}" -E tar xzf "${_zlg_cache}"
-                      WORKING_DIRECTORY "${_zlg_extract}"
-                      RESULT_VARIABLE _zlg_extract_result)
+      find_package(Python3 COMPONENTS Interpreter REQUIRED)
+      execute_process(
+        COMMAND "${Python3_EXECUTABLE}" -c
+          "import sys, zipfile; z = zipfile.ZipFile(sys.argv[1]); [z.extract(n, sys.argv[2]) for n in z.namelist() if n.startswith('zlgcan_x64/') and n.endswith('.h') and n.count('/') == 1]"
+          "${_zlg_cache}" "${_zlg_extract}"
+        RESULT_VARIABLE _zlg_extract_result)
       if(NOT _zlg_extract_result EQUAL 0)
-        message(FATAL_ERROR "Failed to extract ZLG SDK zip")
+        message(FATAL_ERROR "Failed to extract ZLG SDK headers")
       endif()
     endif()
   endif()
