@@ -107,6 +107,35 @@ jobs:
       id-token: write
       contents: read
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify tag matches package version
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, re, sys
+          text = open("pyproject.toml", encoding="utf-8").read()
+          m = re.search(r'(?m)^version\s*=\s*"([^"]+)"', text)
+          if not m:
+              print("ERROR: version not found in pyproject.toml", file=sys.stderr)
+              sys.exit(1)
+          version = m.group(1)
+          event = os.environ.get("GITHUB_EVENT_NAME", "")
+          ref = os.environ.get("GITHUB_REF", "")
+          print(f"event={event} ref={ref} pyproject.version={version}")
+          if event == "release" or ref.startswith("refs/tags/"):
+              tag = ref.rsplit("/", 1)[-1]
+              if not re.fullmatch(r"v\d+\.\d+\.\d+(?:[.-].*)?", tag):
+                  print(f"ERROR: tag must look like vX.Y.Z, got {tag}", file=sys.stderr)
+                  sys.exit(1)
+              if tag != f"v{version}":
+                  print(f"ERROR: tag {tag} does not match pyproject version {version}", file=sys.stderr)
+                  sys.exit(1)
+          elif event == "workflow_dispatch":
+              print(f"Manual workflow_dispatch publish: using pyproject version {version}")
+          PY
       - uses: actions/download-artifact@v4
         with:
           path: dist
