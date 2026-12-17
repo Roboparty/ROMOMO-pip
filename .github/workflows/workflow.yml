@@ -47,7 +47,8 @@ jobs:
           $vcpkg = $env:VCPKG_ROOT
           if (-not $vcpkg) { $vcpkg = 'C:\vcpkg' }
           & "$vcpkg\vcpkg.exe" install fmt spdlog eigen3 boost-system libusb --triplet x64-windows-static-md
-          "CMAKE_ARGS=-DCMAKE_TOOLCHAIN_FILE=$vcpkg\scripts\buildsystems\vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows-static-md" | Out-File -FilePath $env:GITHUB_ENV -Append
+          $vcpkgFwd = $vcpkg.Replace('\', '/')
+          "CMAKE_ARGS=-DCMAKE_TOOLCHAIN_FILE=$vcpkgFwd/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows-static-md" | Out-File -FilePath $env:GITHUB_ENV -Append
           python -m pip install --upgrade pip build
 
       - name: Prepare submodule patches
