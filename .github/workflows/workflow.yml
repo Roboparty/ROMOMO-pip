@@ -103,7 +103,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/romomo-pip
+      url: https://pypi.org/p/romomo
     permissions:
       id-token: write
       contents: read

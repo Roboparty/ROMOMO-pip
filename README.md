@@ -2,7 +2,7 @@
 
 Python bindings for the RoboParty ROMOMO joint module motor SDK (`motors_py`).
 
-- PyPI distribution: `romomo-pip`
+- PyPI distribution: `romomo`
 - Python import: `motors_py`
 - Repository: https://github.com/Roboparty/ROMOMO-pip
 - Product / documentation: https://roboparty.com/products/ROMOMO
@@ -10,7 +10,7 @@ Python bindings for the RoboParty ROMOMO joint module motor SDK (`motors_py`).
 ## Installation
 
 ```bash
-pip install romomo-pip
+pip install romomo
 ```
 
 The package builds the C++ ROBOPARTY motors SDK (`roboparty_motors`, pinned as a
